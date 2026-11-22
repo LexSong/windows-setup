@@ -74,18 +74,6 @@ call scoop bucket add java
 call scoop bucket add my-scoop-bucket https://github.com/LexSong/my-scoop-bucket
 call scoop install temurin8-jre prismlauncher-np || exit /b
 
-:: --- MSYS2 + fish (the daily shell) ---
-set "MSYS2=%USERPROFILE%\scoop\apps\msys2\current"
-"%MSYS2%\usr\bin\bash.exe" -lc true || exit /b
-:: -Syu runs twice on purpose: the first pass may upgrade only the core
-:: (msys2-runtime, pacman) and stop there; the second pass updates the rest.
-"%MSYS2%\usr\bin\pacman.exe" -Syu --noconfirm || exit /b
-"%MSYS2%\usr\bin\pacman.exe" -Syu --noconfirm || exit /b
-"%MSYS2%\usr\bin\pacman.exe" -S --needed --noconfirm fish || exit /b
-
-:: adds fish.cmd (and fish) as scoop shims -- the WT profile calls fish.cmd directly
-call scoop shim add fish "%USERPROFILE%\scoop\shims\msys2.cmd" -- -full-path -shell fish || exit /b
-
 :: --- uv's cache lives on D: ---
 :: The cache holds the multi-GB wheels (torch), and hardlinking into a venv only
 :: works within one volume, so the cache belongs beside the projects on D: rather
@@ -140,6 +128,12 @@ setx RIPGREP_CONFIG_PATH "%DOTFILES%\.ripgreprc" || exit /b
 
 :: --- User PATH: replace it with the tracked list, after the steps that add to it ---
 pwsh -NoProfile -File "%USERPROFILE%\windows-setup\scripts\user-path.ps1" -Overwrite || exit /b
+
+:: --- MSYS2 + fish (the daily shell) ---
+:: The setup lives in the clone, so this step comes after it.
+call "%USERPROFILE%\windows-setup\scripts\update-msys2.cmd" || exit /b
+:: adds fish.cmd (and fish) as scoop shims -- the WT profile calls fish.cmd directly
+call scoop shim add fish "%USERPROFILE%\scoop\shims\msys2.cmd" -- -full-path -shell fish || exit /b
 
 :: --- Fish config ---
 if not exist "%USERPROFILE%\.config\fish" (git clone https://github.com/LexSong/fish "%USERPROFILE%\.config\fish" || exit /b)
