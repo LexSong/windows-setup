@@ -115,6 +115,7 @@ call npm install -g prettier pyright || exit /b
 :: (needs Developer Mode for symlinks without admin -- see README.md)
 if not exist "%USERPROFILE%\windows-setup" (git clone https://github.com/LexSong/windows-setup "%USERPROFILE%\windows-setup" || exit /b)
 if not exist "%USERPROFILE%\windows-setup\dotfiles\windows-terminal-settings" (git clone https://github.com/LexSong/windows-terminal-settings "%USERPROFILE%\windows-setup\dotfiles\windows-terminal-settings" || exit /b)
+git -C "%USERPROFILE%\windows-setup\dotfiles\windows-terminal-settings" config --local include.path ../.gitconfig-filters || exit /b
 :: Each line replaces a home file with a symlink to the repo copy, so in-place
 :: edits show up as git diffs here. -Force replaces an existing file or link
 :: and creates missing folders.
