@@ -17,7 +17,6 @@ $default = @(
     "$HOME\scoop\apps\nodejs\current\bin"
     "$HOME\scoop\apps\nodejs\current"
     "$HOME\scoop\apps\gcc\current\bin"
-    "$HOME\scoop\apps\temurin8-jre\current\bin"
     "$HOME\scoop\shims"
     "$HOME\.local\bin"
     "$HOME\AppData\Local\Microsoft\WindowsApps"

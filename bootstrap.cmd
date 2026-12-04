@@ -69,10 +69,8 @@ call scoop install innounp llama-swap mitmproxy rapidee || exit /b
 call scoop bucket add nerd-fonts
 call scoop install CascadiaMono-NF || exit /b
 
-:: Minecraft: Prism Launcher (personal build) + Java 8 for old versions
-call scoop bucket add java
+:: My own scoop bucket
 call scoop bucket add my-scoop-bucket https://github.com/LexSong/my-scoop-bucket
-call scoop install temurin8-jre prismlauncher-np || exit /b
 
 :: --- uv's cache lives on D: ---
 :: The cache holds the multi-GB wheels (torch), and hardlinking into a venv only
