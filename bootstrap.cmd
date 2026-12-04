@@ -20,6 +20,15 @@ setx HOME "%USERPROFILE%" || exit /b
 :: Keep less from littering the home directory with a ~/.lesshst history file.
 setx LESSHISTFILE "-" || exit /b
 
+:: Keep the Pythons that uv installs out of reach of a bare `python`: no
+:: executables in UV_PYTHON_BIN_DIR, and no Windows registry entries that the
+:: `py` launcher and editors would find. setx does not reach this session, and
+:: the uv tool installs below may download a Python, so set them here too.
+setx UV_PYTHON_INSTALL_BIN 0 || exit /b
+setx UV_PYTHON_INSTALL_REGISTRY 0 || exit /b
+set "UV_PYTHON_INSTALL_BIN=0"
+set "UV_PYTHON_INSTALL_REGISTRY=0"
+
 :: --- Scoop (PowerShell only as a subprocess, just for the installer) ---
 if not exist "%USERPROFILE%\scoop" powershell -NoProfile -ExecutionPolicy Bypass -Command "irm get.scoop.sh | iex" || exit /b
 set "PATH=%USERPROFILE%\scoop\shims;%PATH%"
