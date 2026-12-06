@@ -10,9 +10,8 @@
 --no-ignore-vcs
 
 # --hidden shows hidden folders. Git folders are hidden but not gitignored, so
-# skip them here. writers-room/git-rev.sh keeps a git folder named <project>.rev.
+# skip them here.
 --glob=!.git/
---glob=!*.rev/
 
 # --no-ignore-vcs shows gitignored files, so skip the gitignored folders that
 # are never worth searching. Installed environments and dependencies:
