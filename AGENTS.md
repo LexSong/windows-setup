@@ -29,6 +29,9 @@ machine. Optimize for this machine, not for portability.
   repo too.
 - **`bin/`**: MSYS shell scripts on the user PATH, which fish and just recipes
   call by name.
+- **`nvidia/`**: NVIDIA Profile Inspector exports, one `.nip` per driver
+  profile I changed by hand, made with "Export current profile only". The
+  NVIDIA App and some games write their own profiles; those stay out.
 - **root**: `bootstrap.cmd`, the only file fetched before the clone exists, plus
   repo metadata.
 - **Other repos**: fish, Neovim, Windows Terminal and `~/.claude` each have

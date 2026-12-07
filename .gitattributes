@@ -1,2 +1,4 @@
 *.cmd -text
 bin/* text eol=lf
+# Profile Inspector writes CRLF on every export, so store the bytes unchanged.
+*.nip -text
