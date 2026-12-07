@@ -72,7 +72,7 @@ call scoop install CrystalDiskInfo CrystalDiskMark spacesniffer || exit /b
 call scoop install czkawka krokiet pandoc typora winmerge || exit /b
 
 :: Others
-call scoop install innounp llama-swap mitmproxy rapidee || exit /b
+call scoop install innounp llama-swap mitmproxy nvidia-profile-inspector rapidee || exit /b
 
 :: --- Fonts: "CaskaydiaMono Nerd Font", used by the Windows Terminal profile ---
 call scoop bucket add nerd-fonts
